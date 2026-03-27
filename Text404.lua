@@ -3,6 +3,15 @@ repeat task.wait() until game:IsLoaded()
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
+local StarterGui = game:GetService("StarterGui")
+
+local function SendNotif(title, text)
+    StarterGui:SetCore("SendNotification", {
+        Title = title,
+        Text = text,
+        Duration = 3
+    })
+end
 
 local LocalPlayer = Players.LocalPlayer
 local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
@@ -82,7 +91,7 @@ local function GrabAndDropAll()
         end
     end
 
-    print("✅ TERMINADO, ejecuta de nuevo para repetir")
+    SendNotif("HACK", "SE RECOGIERON TODOS LOS ITEMS")
 end
 
 -- Ejecutar solo cuando quieras
